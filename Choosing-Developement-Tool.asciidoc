@@ -1,0 +1,18 @@
+1. Choosing Tool
+ * Open axio-builder-tpm.ioc in source code directory with STM32CubeMX.
+ * Menu: Project -> Settings -> TAB Project -> Toolchain/IDE -> Choose Your preferred Toolchain/IDE.
+ * Menu: Project -> Generate Code
+ * Then, go to source code folder and open project file.
+
+2. Changing Flash Origin
+
+Because there is boot loader already installed, user must change of the origin address as 0x20000.
+
+* GCC
+
+in STM32F437IIHx_FLASH.ld fix FLASH.ORIGIN
+
+> FLASH (rx)      : ORIGIN = **0x8020000**, LENGTH = 2048K
+
+   * IAR
+   * KEIL

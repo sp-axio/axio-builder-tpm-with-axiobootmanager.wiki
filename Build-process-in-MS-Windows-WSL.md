@@ -1,9 +1,8 @@
-1. location
-* axsign.exe and axtool.exe is located in `dist/axtool/windows/`
-2. Build in WSL (Windows Subsystem Linux)
+1. Build in WSL (Windows Subsystem Linux)
 * To install WSL, refer to [wsl/install-win10](https://docs.microsoft.com/en-us/windows/wsl/install-win10)
 * recommendation: Ubuntu 16.04
-3. Install toolchain
+
+2. Install toolchain
 Run:
 
 `sudo add-apt-repository ppa:team-gcc-arm-embedded/ppa`<br>
@@ -11,7 +10,7 @@ Run:
 `sudo apt install gcc-arm-embedded`<br>
 `sudo apt install build-essential`
 
-4. get source code and Build
+3. get source code and Build
 
 Run:
 
@@ -19,7 +18,10 @@ Run:
 `cd axio-builder-tpm-with-axiobootmanager`<br>
 `make all`
 
-5. flash
+4. flash
+* axsign.exe and axtool.exe is located in `dist/axtool/windows/`.
+* `dist/axtool/linux_64bit/axsign` works well in WSL.
+* Because Serial port support in WSL is not perfect, you have to use axtool.exe ouside WSL.
 
 `make axio-builder-tpm.bin.00000000.sig`<br>
 `cp axio-builder-tpm.bin.00000000.sig /mnt/c/Users/{your user name}/Desktop`<br>
